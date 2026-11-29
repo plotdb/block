@@ -222,9 +222,11 @@ block.manager.prototype = Object.create(Object.prototype) <<< do
     if /[^0-9.]/.exec(v) and !opt.force =>
       if @_ver.map{}[ns][n] and @_ver.map[ns][n][v] => if @hash[ns][n]{}[@_ver.map[ns][n][v]][p] => return that
       for ver, c of @hash{}[ns][n] =>
-        if !semver.fit ver, v => continue
+        # 只看已經載好的實際版本: 範圍本身 ( 例如 ~0.0.6 ) 不是版本, 載入中的也還沒有 c[p]
+        if /[^0-9.]/.exec(ver) or !(c and c[p]?) or !semver.fit(ver, v) => continue
         return Promise.resolve(c[p])
-    if @hash[ns][n]{}[v][p]? and !opt.force => return Promise.resolve(@hash[ns][n][v][p])
+    # 不用 `{}` 取值: 範圍 v 會在 hash 裡留下一筆空的 ( 同時第二次要同一個範圍時 ), 上面的迴圈就會回傳 undefined
+    if (@hash[ns][n][v] or {})[p]? and !opt.force => return Promise.resolve(@hash[ns][n][v][p])
     if @running{}[ns]{}[n]{}[v][p] == true => return
     @running[ns][n][v][p] = true
     @fetch opt{ns, name, version, path}

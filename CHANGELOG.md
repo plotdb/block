@@ -1,5 +1,12 @@
 # Change Logs
 
+## v5.7.4
+
+ - fix bug: getting the same block by a version range ( e.g. `~0.0.6` ) several times at once resolved some of them to
+   `undefined`. the second concurrent call left an empty `hash[ns][name][range]` entry ( via `{}` access ), and later
+   range lookups matched that entry before the real version. range lookups now only consider loaded, exact versions,
+   and the exact-version check no longer creates entries.
+
 ## v5.7.3
 
  - add a random ID in block instance.

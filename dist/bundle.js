@@ -463,13 +463,13 @@ block.manager.prototype = import$(Object.create(Object.prototype), {
       }
       for (ver in ref$ = ((ref1$ = this.hash)[ns] || (ref1$[ns] = {}))[n]) {
         c = ref$[ver];
-        if (!semver.fit(ver, v)) {
+        if (/[^0-9.]/.exec(ver) || !(c && c[p] != null) || !semver.fit(ver, v)) {
           continue;
         }
         return Promise.resolve(c[p]);
       }
     }
-    if (((ref$ = this.hash[ns][n])[v] || (ref$[v] = {}))[p] != null && !opt.force) {
+    if ((this.hash[ns][n][v] || {})[p] != null && !opt.force) {
       return Promise.resolve(this.hash[ns][n][v][p]);
     }
     if (((ref$ = (ref1$ = (ref2$ = this.running)[ns] || (ref2$[ns] = {}))[n] || (ref1$[n] = {}))[v] || (ref$[v] = {}))[p] === true) {
